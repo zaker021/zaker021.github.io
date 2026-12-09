@@ -7,10 +7,12 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0f172a;color:white;padding:20px}
-.header{text-align:center;margin-bottom:30px}
+.header{text-align:center;margin-bottom:20px}
 .header h1{font-size:32px;margin-bottom:8px}
 .header h1 span{color:#22c55e}
 .header p{color:#94a3b8;font-size:16px}
+.search-box{max-width:500px;margin:0 auto 25px}
+.search-box input{width:100%;padding:14px 18px;border-radius:30px;border:none;outline:none;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;max-width:900px;margin:0 auto}
 .card{background:white;color:#111;border-radius:20px;padding:20px 10px;text-align:center}
 .card img{width:70px;height:70px;border-radius:18px;object-fit:cover;margin:0 auto 12px;display:block}
@@ -26,7 +28,12 @@ body{background:#0f172a;color:white;padding:20px}
 <h1>Zaker <span>App Center</span></h1>
 <p>সব প্রয়োজনীয় অ্যাপ এক জায়গায় - বাটনে চাপ দিলেই ডাউনলোড</p>
 </div>
-<div class="grid">
+
+<div class="search-box">
+<input type="text" id="search" onkeyup="searchApp()" placeholder="🔍 অ্যাপ খুঁজুন... যেমন: Facebook, bKash...">
+</div>
+
+<div class="grid" id="appGrid">
 
 <div class="card">
 <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg">
@@ -70,7 +77,42 @@ body{background:#0f172a;color:white;padding:20px}
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.facebook.orca" target="_blank">Download</a>
 </div>
 
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">
+<h3>Instagram</h3><p>ছবি ও রিলস শেয়ার করুন</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.instagram.android" target="_blank">Download</a>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">
+<h3>Telegram</h3><p>দ্রুত মেসেজ ও গ্রুপ</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=org.telegram.messenger" target="_blank">Download</a>
+</div>
+
+<div class="card">
+<div class="logo-box" style="background:#E2136E;font-size:18px">bKash</div>
+<h3>bKash</h3><p>টাকা পাঠান ও রিচার্জ</p>
+<a class="btn" href="https://play.google.com/store/search?q=bkash&c=apps" target="_blank">Download</a>
+</div>
+
+<div class="card">
+<div class="logo-box" style="background:#F6921E;font-size:18px">Nagad</div>
+<h3>Nagad</h3><p>টাকা লেনদেন করুন</p>
+<a class="btn" href="https://play.google.com/store/search?q=nagad&c=apps" target="_blank">Download</a>
+</div>
+
 </div>
 <div class="footer">© 2026 Zaker App Center | সব অ্যাপ অফিশিয়াল Play Store থেকে ডাউনলোড হবে</div>
+
+<script>
+function searchApp(){
+  var input = document.getElementById("search").value.toLowerCase();
+  var cards = document.getElementById("appGrid").getElementsByClassName("card");
+  for(var i=0;i<cards.length;i++){
+    var name = cards[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+    if(name.includes(input)){ cards[i].style.display=""; } else { cards[i].style.display="none"; }
+  }
+}
+</script>
 </body>
 </html>
