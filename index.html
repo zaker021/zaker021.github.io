@@ -30,6 +30,25 @@ body{background:#0f172a;color:white;padding:20px}
 </head>
 
 <body>
+ <!-- Share Button Start -->
+<button onclick="shareSite()" style="position:fixed;bottom:90px;right:15px;background:#1877F2;color:white;border:none;padding:12px 18px;border-radius:50px;font-size:16px;z-index:9999;">🔗 Share</button>
+
+<script>
+function shareSite(){
+  let url = window.location.href;
+  let text = "Zaker App Center - সব প্রয়োজনীয় অ্যাপ এক জায়গায়";
+  if(navigator.share){
+    navigator.share({title:text, text:text, url:url});
+  } else {
+    let fb = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+    let wa = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
+    window.open(fb, "_blank");
+    setTimeout(()=>{ window.open(wa, "_blank"); }, 500);
+    alert("লিংক কপি করে TikTok / imo তে পেস্ট করে দিলেই শেয়ার হয়ে যাবে");
+  }
+}
+</script>
+<!-- Share Button End -->
  <!-- Zaker Blog Section -->
 <div style="text-align:center; margin:20px; padding:20px; background:#fff3cd; border-radius:15px;">
   <h2 style="color:#000;">📝 আমার ব্লগ - বাড়ি বানানোর টিপস</h2>
